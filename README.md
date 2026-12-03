@@ -403,7 +403,7 @@ Seed: LinuxGSM, not the manager, changes it. With `seed=""` its `full-wipe` and 
 Players who connect at the first second of a wipe overload a half-loaded server. With `MAPWIPE_OPEN_TIME` / `FULLWIPE_OPEN_TIME` set, the manager starts the new map with `maxplayers 0` in the LGSM config, so everyone waits in Rust's own queue ("position N"). At the opening time the original value is restored in the config and over RCON (`server.maxplayers`, read back to confirm) and the queue joins in arrival order.
 
 - `"HH:MM"` opens at a fixed time today. Start the wipe early enough for the map to be generated (about 12 minutes for size 3500). If the time has already passed when the wipe finishes, the server simply opens as soon as it is up.
-- `"+N"` opens at the next N-minute mark after the server has *loaded* (`+5`: up at 22:13, opens 22:15), so nobody queues longer than N minutes. Made for the Full Wipe, whose start depends on Facepunch.
+- `"+N"` opens at the next N-minute mark after the server has *loaded* (`+5`: up at 22:13, opens 22:15), so nobody queues longer than N minutes. Made for the Full Wipe, whose start depends on Facepunch. A scheduled Full Wipe never opens before `FULLWIPE_LONDON_HOUR` London time, even when the patch comes out early.
 - The state is in `.state/gate` (`<open time> <maxplayers>`). If the run dies, the next `tick` reopens the server once the time has come, the process is running and `Server startup complete` has been seen. A dead or half-loaded server is never "opened"; the gate stays closed and the next tick retries.
 - Without a `maxplayers="N"` line in the LGSM config the gate is not closed (the log says so).
 

@@ -652,6 +652,12 @@ mode_wipe() {
     if [ -n "$open_unix" ]; then
         if (( round > 0 )); then
             open_unix=$(( ($(date +%s) / (round * 60) + 1) * round * 60 ))
+            # Scheduled Full Wipe: never open before the published time (London hour), even
+            # when Facepunch pushes the patch early — players plan around the site's schedule
+            if [[ "$kind" == "full" && "$force" != "true" ]]; then
+                local official; official=$(london_hour_today)
+                (( open_unix < official )) && open_unix=$official
+            fi
             echo "$open_unix $(cut -d' ' -f2 "$GATE_FILE")" > "$GATE_FILE"
         fi
         open_at=$(date -d @"$open_unix" +%H:%M)

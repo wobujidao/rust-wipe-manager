@@ -8,6 +8,12 @@ by date and are meant to be used when tagging.
 
 ## [Unreleased]
 
+### Fixed (2026-12-03)
+
+- Scheduled Full Wipe with `FULLWIPE_OPEN_TIME="+N"` no longer opens before the
+  published time (`FULLWIPE_LONDON_HOUR` London). On 2026-12-03 Facepunch pushed the
+  patch at 18:29 UTC and the servers opened at 21:50 MSK instead of 22:00.
+
 ### Fixed (2026-11-19)
 
 - The watchdog no longer waits out `WATCHDOG_GRACE` when the server has crashed natively
